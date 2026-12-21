@@ -90,11 +90,6 @@
 				</div>
 			</div>
 
-			<div class="hero-actions">
-				<button class="continue" type="button" onclick={onContinue}>{copy.moodPicker.continue} <Icon name="ArrowRight" size={16} /></button>
-				<button class="surprise" type="button" onclick={() => onSurprise?.(mood.primary)}><Icon name="Dice" size={15} />{copy.moodPicker.surprise}</button>
-			</div>
-
 			<div class="viewport">
 				<div bind:this={trackEl} class="track" role="radiogroup" aria-label={copy.moodPicker.groupLabel} tabindex="-1" onkeydown={move}>
 					{#each choices as choice, index (choice)}
@@ -139,6 +134,11 @@
 					{/each}
 				</div>
 			</div>
+
+			<div class="hero-actions">
+				<button class="continue" type="button" onclick={onContinue}>{copy.moodPicker.continue} <Icon name="ArrowRight" size={16} /></button>
+				<button class="surprise" type="button" onclick={() => onSurprise?.(mood.primary)}><Icon name="Dice" size={15} />{copy.moodPicker.surprise}</button>
+			</div>
 		</section>
 		<SiteFooter />
 	</div>
@@ -153,7 +153,7 @@
 	h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 0.93; letter-spacing: -0.045em; }
 	.hero-muted { color: color-mix(in srgb, var(--fg) 58%, var(--fg-muted)); }
 	.tagline { font-size: 1rem; line-height: 1.7; color: var(--fg-muted); max-width: 24rem; }
-	.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.hero-actions { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0.55rem; padding-top: 0.85rem; border-top: 1px solid var(--border); }
 	.continue, .surprise { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 1rem; border-radius: var(--radius-pill); font: 700 0.88rem var(--font-ui); cursor: pointer; transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease; }
 	.continue { border: 0; background: var(--accent); color: var(--accent-ink); }
 	.continue:hover { filter: brightness(1.04); transform: translateY(-1px); }
@@ -210,8 +210,8 @@
 		.picker { padding: 1rem 0.9rem; align-items: flex-start; }
 		.shell { align-content: start; padding-top: 0.5rem; }
 		h1 { font-size: 2.5rem; }
-		.hero-actions { align-items: stretch; }
-		.continue, .surprise { flex: 1 1 auto; }
+		.hero-actions { grid-template-columns: 1.35fr 1fr; }
+		.continue, .surprise { min-height: 48px; }
 		.carousel { padding: 0.8rem; }
 		.card { width: 152px; }
 		.card-subtitle { white-space: normal; }
