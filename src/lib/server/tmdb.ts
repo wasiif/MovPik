@@ -1,4 +1,4 @@
-import { TMDB_API_KEY } from '$env/static/private';
+import { TMDB_API_KEY, TMDB_API_READ_ACCESS_KEY } from '$app/env/private';
 import { copy } from '../copy';
 import { INDIAN_LANGUAGE_CODES, type DiscoverPlan } from '../mood';
 import type {
@@ -13,6 +13,8 @@ import type {
 
 const API_URL = 'https://api.themoviedb.org/3';
 const IMAGE_URL = 'https://image.tmdb.org/t/p';
+const TMDB_KEY = TMDB_API_KEY?.trim() ?? '';
+const TMDB_TOKEN = TMDB_API_READ_ACCESS_KEY?.trim() ?? '';
 // TMDB requires its attribution notice to appear with API-powered content.
 
 export async function discover(
@@ -145,7 +147,7 @@ export async function tmdb<T>(
 	params: URLSearchParams,
 	isValid: (value: unknown) => value is T
 ): Promise<Result<T>> {
-	if (!TMDB_API_KEY?.trim()) {
+	if (!TMDB_KEY && !TMDB_TOKEN) {
 		return { ok: false, status: 500, message: copy.tmdbErrors.configuration };
 	}
 
@@ -153,8 +155,16 @@ export async function tmdb<T>(
 	try {
 		const url = new URL(`${API_URL}${path}`);
 		params.forEach((value, key) => url.searchParams.set(key, value));
+		const headers: Record<string, string> = { Accept: 'application/json' };
+		if (TMDB_KEY && /^[a-f\d]{32}$/i.test(TMDB_KEY)) {
+			url.searchParams.set('api_key', TMDB_KEY);
+		} else if (TMDB_TOKEN) {
+			headers.Authorization = `Bearer ${TMDB_TOKEN}`;
+		} else {
+			headers.Authorization = `Bearer ${TMDB_KEY}`;
+		}
 		response = await fetch(url, {
-			headers: { Authorization: `Bearer ${TMDB_API_KEY}`, Accept: 'application/json' },
+			headers,
 			signal: AbortSignal.timeout(12_000)
 		});
 	} catch {
