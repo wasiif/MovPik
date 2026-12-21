@@ -1,6 +1,6 @@
 # Movpik
 
-[Movpik is live at movpik.wasiif.tech](https://movpik.wasiif.tech).
+[Movpik live](https://movpik.wasiif.tech).
 
 Movpik recommends one movie or series for the mood you are in, with a few backups so you are never stuck scrolling. Pick a mood from the carousel, add optional constraints, and get a single pick with a short reason and streaming links where available.
 
@@ -50,7 +50,7 @@ Movpik recommends one movie or series for the mood you are in, with a few backup
 | --- | --- | --- |
 | `TMDB_API_KEY` | Yes | A TMDB v3 API key or v4 Read Access Token. Used only in server routes. |
 
-Create a credential in [TMDB API settings](https://www.themoviedb.org/settings/api). Never commit `.env`; it is ignored by Git.
+Create a credential in [TMDB API settings](https://www.themoviedb.org/settings/api).
 
 ## Scripts
 
@@ -74,9 +74,6 @@ The mood mapper and ranker live in `src/lib/mood.ts` and `src/lib/rank.ts`. The 
 
 Movpik does not use a database, accounts, cookies, or `localStorage`. Seen and skipped titles stay in memory for the current visit and reset when the tab is refreshed or closed.
 
-## Deployment
-
-The project uses `@sveltejs/adapter-vercel`. Deploy the repository to Vercel, add `TMDB_API_KEY` as an environment variable, and attach `movpik.wasiif.tech` to the production deployment.
 
 ## Attribution
 
