@@ -48,9 +48,10 @@ Movpik recommends one movie or series for the mood you are in, with a few backup
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `TMDB_API_KEY` | Yes | A TMDB v3 API key or v4 Read Access Token. Used only in server routes. |
+| `TMDB_API_KEY` | Yes | TMDB API key. Used only in server routes. |
+| `TMDB_API_READ_ACCESS_KEY` | No | TMDB read access token. Used as a fallback when present. |
 
-Create a credential in [TMDB API settings](https://www.themoviedb.org/settings/api). Never commit `.env`; it is ignored by Git.
+Create credentials in [TMDB API settings](https://www.themoviedb.org/settings/api). Never commit `.env`; it is ignored by Git. Values are read at runtime, so Vercel environment variables can be changed without baking them into the bundle.
 
 ## Scripts
 
