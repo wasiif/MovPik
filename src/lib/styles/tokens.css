@@ -1,0 +1,213 @@
+:root {
+	font-family: 'Instrument Sans Variable', sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+
+	--font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+	--font-ui: 'Instrument Sans Variable', Arial, sans-serif;
+
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.5rem;
+	--text-2xl: 2rem;
+	--text-display: clamp(2rem, 5vw, 3.5rem);
+
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-xl: 24px;
+	--radius-pill: 999px;
+
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+	--duration-fast: 140ms;
+	--duration-base: 220ms;
+
+	--header-height: 4rem;
+
+	/* dark theme (default) */
+	color-scheme: dark;
+	--bg: #111316;
+	--bg-elevated: #181b20;
+	--bg-glow: #2a2f3a;
+	--fg: #f3f1ec;
+	--fg-muted: #a8adb7;
+	--surface: #1b1f26;
+	--surface-2: #232833;
+	--surface-ink: #f3f1ec;
+	--surface-muted: #b7bcc6;
+	--border: rgba(255, 255, 255, 0.1);
+	--border-strong: rgba(255, 255, 255, 0.2);
+	--shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+	--shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+	/* dark mood accents */
+	--mood-cozy: #e3b77a;
+	--mood-cozy-soft: rgba(227, 183, 122, 0.14);
+	--mood-heavy: #d6b06a;
+	--mood-heavy-soft: rgba(214, 176, 106, 0.14);
+	--mood-hyped: #ff8a65;
+	--mood-hyped-soft: rgba(255, 138, 101, 0.14);
+	--mood-tense: #f06a7a;
+	--mood-tense-soft: rgba(240, 106, 122, 0.14);
+	--mood-funny: #c9dd6a;
+	--mood-funny-soft: rgba(201, 221, 106, 0.14);
+	--mood-romantic: #e7a3bc;
+	--mood-romantic-soft: rgba(231, 163, 188, 0.14);
+	--mood-weird: #7fd7cc;
+	--mood-weird-soft: rgba(127, 215, 204, 0.14);
+
+	/* default accent (heavy) */
+	--accent: var(--mood-heavy);
+	--accent-ink: #1a1408;
+	--accent-soft: var(--mood-heavy-soft);
+	--focus: #f0d08a;
+
+	/* legacy aliases */
+	--zone-background: var(--bg);
+	--zone-foreground: var(--fg);
+	--zone-accent: var(--accent);
+	--zone-soft: var(--accent-soft);
+}
+
+/* Mood = accent only (no blinding full-page colors) */
+:root[data-mood='cozy'] {
+	--accent: var(--mood-cozy);
+	--accent-ink: #1d1408;
+	--accent-soft: var(--mood-cozy-soft);
+	--focus: #f2cf9a;
+	--bg-glow: #3a2d1d;
+}
+:root[data-mood='heavy'] {
+	--accent: var(--mood-heavy);
+	--accent-ink: #1a1408;
+	--accent-soft: var(--mood-heavy-soft);
+	--focus: #f0d08a;
+	--bg-glow: #2b3342;
+}
+:root[data-mood='hyped'] {
+	--accent: var(--mood-hyped);
+	--accent-ink: #1f0f0a;
+	--accent-soft: var(--mood-hyped-soft);
+	--focus: #ffb199;
+	--bg-glow: #3a2420;
+}
+:root[data-mood='tense'] {
+	--accent: var(--mood-tense);
+	--accent-ink: #1f0a0d;
+	--accent-soft: var(--mood-tense-soft);
+	--focus: #ff9aa6;
+	--bg-glow: #3a1f24;
+}
+:root[data-mood='funny'] {
+	--accent: var(--mood-funny);
+	--accent-ink: #171a0a;
+	--accent-soft: var(--mood-funny-soft);
+	--focus: #def08a;
+	--bg-glow: #2f351d;
+}
+:root[data-mood='romantic'] {
+	--accent: var(--mood-romantic);
+	--accent-ink: #1f0d14;
+	--accent-soft: var(--mood-romantic-soft);
+	--focus: #f3bfd2;
+	--bg-glow: #3a2430;
+}
+:root[data-mood='weird'] {
+	--accent: var(--mood-weird);
+	--accent-ink: #081a18;
+	--accent-soft: var(--mood-weird-soft);
+	--focus: #a8ebe2;
+	--bg-glow: #1f3533;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--bg: #f5f3ee;
+	--bg-elevated: #fffdf9;
+	--bg-glow: #ded6c7;
+	--fg: #181a1f;
+	--fg-muted: #5c626d;
+	--surface: #fffdf9;
+	--surface-2: #f0ede6;
+	--surface-ink: #181a1f;
+	--surface-muted: #5c626d;
+	--border: rgba(24, 26, 31, 0.12);
+	--border-strong: rgba(24, 26, 31, 0.22);
+	--shadow: 0 18px 44px rgba(52, 43, 30, 0.12);
+	--shadow-soft: 0 8px 24px rgba(52, 43, 30, 0.08);
+
+	/* light mood accents stay dark enough for text and controls */
+	--mood-cozy: #8a5a18;
+	--mood-cozy-soft: rgba(138, 90, 24, 0.12);
+	--mood-heavy: #8a651f;
+	--mood-heavy-soft: rgba(138, 101, 31, 0.12);
+	--mood-hyped: #bb421f;
+	--mood-hyped-soft: rgba(187, 66, 31, 0.12);
+	--mood-tense: #ad2f46;
+	--mood-tense-soft: rgba(173, 47, 70, 0.12);
+	--mood-funny: #58721b;
+	--mood-funny-soft: rgba(88, 114, 27, 0.12);
+	--mood-romantic: #9d3d63;
+	--mood-romantic-soft: rgba(157, 61, 99, 0.12);
+	--mood-weird: #0f7169;
+	--mood-weird-soft: rgba(15, 113, 105, 0.12);
+
+	--accent: var(--mood-heavy);
+	--accent-ink: #fffaf0;
+	--accent-soft: var(--mood-heavy-soft);
+	--focus: #8a651f;
+	--bg-glow: #e2d9c9;
+}
+
+:root[data-theme='light'][data-mood='cozy'] {
+	--accent: var(--mood-cozy);
+	--accent-ink: #fffaf0;
+	--accent-soft: var(--mood-cozy-soft);
+	--focus: #8a5a18;
+	--bg-glow: #e7d8bd;
+}
+:root[data-theme='light'][data-mood='heavy'] {
+	--accent: var(--mood-heavy);
+	--accent-ink: #fffaf0;
+	--accent-soft: var(--mood-heavy-soft);
+	--focus: #8a651f;
+	--bg-glow: #e2d9c9;
+}
+:root[data-theme='light'][data-mood='hyped'] {
+	--accent: var(--mood-hyped);
+	--accent-ink: #fff7f3;
+	--accent-soft: var(--mood-hyped-soft);
+	--focus: #bb421f;
+	--bg-glow: #f0d4c9;
+}
+:root[data-theme='light'][data-mood='tense'] {
+	--accent: var(--mood-tense);
+	--accent-ink: #fff5f7;
+	--accent-soft: var(--mood-tense-soft);
+	--focus: #ad2f46;
+	--bg-glow: #ecd1d6;
+}
+:root[data-theme='light'][data-mood='funny'] {
+	--accent: var(--mood-funny);
+	--accent-ink: #faffee;
+	--accent-soft: var(--mood-funny-soft);
+	--focus: #58721b;
+	--bg-glow: #e2e7cd;
+}
+:root[data-theme='light'][data-mood='romantic'] {
+	--accent: var(--mood-romantic);
+	--accent-ink: #fff5f9;
+	--accent-soft: var(--mood-romantic-soft);
+	--focus: #9d3d63;
+	--bg-glow: #ecd7e0;
+}
+:root[data-theme='light'][data-mood='weird'] {
+	--accent: var(--mood-weird);
+	--accent-ink: #f2fffd;
+	--accent-soft: var(--mood-weird-soft);
+	--focus: #0f7169;
+	--bg-glow: #cfe5e1;
+}
